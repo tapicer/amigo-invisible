@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>Amigo invisible</title>
+  <meta name="description" content="Sorteá el amigo invisible y mandale a cada persona su papelito por mail o WhatsApp.">
+  <link rel="icon" href="icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Gochi+Hand&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="hoja">
+    <header>
+      <h1>Amigo invisible</h1>
+      <p class="bajada">Cargá a la gente, sorteá y mandale a cada uno su papelito. Ni vos vas a ver quién le tocó a quién.</p>
+    </header>
+
+    <noscript><p>Para sortear hace falta activar JavaScript en el navegador.</p></noscript>
+
+    <section id="paso-lista" aria-labelledby="titulo-lista" hidden>
+      <h2 id="titulo-lista" tabindex="-1">¿Quiénes juegan?</h2>
+      <p class="ayuda">Cada persona necesita un mail, un WhatsApp o los dos. Los números sin código de país se toman como argentinos.</p>
+
+      <form id="form-lista" novalidate>
+        <ul id="personas" class="papelitos"></ul>
+        <div class="acciones">
+          <button type="button" id="agregar" class="secundario">Agregar persona</button>
+          <button type="button" id="mostrar-pegar" class="secundario" aria-expanded="false" aria-controls="pegar">Pegar una lista</button>
+        </div>
+
+        <div id="pegar" class="panel" hidden>
+          <label for="texto-pegar">Una persona por línea, con nombre, mail y WhatsApp</label>
+          <textarea id="texto-pegar" rows="5" placeholder="Ana, ana@mail.com, +54 9 11 2345 6789&#10;Juan, juan@mail.com"></textarea>
+          <button type="button" id="sumar-lista">Sumar a la lista</button>
+        </div>
+
+        <div class="campo-mensaje">
+          <label for="mensaje">Mensaje para todos (opcional)</label>
+          <textarea id="mensaje" rows="2" maxlength="500" placeholder="Hasta $20.000. Nos juntamos el 24 en lo de Marta."></textarea>
+        </div>
+
+        <p id="error-lista" class="error" role="alert"></p>
+        <button type="submit" class="principal">Sortear</button>
+      </form>
+    </section>
+
+    <section id="paso-envio" aria-labelledby="titulo-envio" hidden>
+      <h2 id="titulo-envio" tabindex="-1">Sorteo listo</h2>
+      <p id="resumen" class="ayuda"></p>
+
+      <div id="panel-mail" class="panel">
+        <details id="conexion">
+          <summary>Conexión con Gmail</summary>
+          <p>Instalá el script una sola vez siguiendo <a href="https://github.com/tapicer/amigo-invisible#configurar-los-mails" target="_blank" rel="noopener">estas instrucciones</a> y pegá acá los datos. Quedan guardados solo en este navegador.</p>
+          <form id="form-conexion" novalidate>
+            <label for="url-script">URL del script</label>
+            <input id="url-script" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+            <label for="clave-script">Clave</label>
+            <input id="clave-script" type="password" autocomplete="off">
+            <button type="submit" class="secundario">Guardar y probar</button>
+          </form>
+        </details>
+        <p id="estado-mail" role="status"></p>
+        <button type="button" id="enviar-mails" class="principal"></button>
+      </div>
+
+      <ul id="doblados" class="papelitos"></ul>
+
+      <div class="acciones">
+        <button type="button" id="volver" class="secundario">Cambiar la lista</button>
+        <button type="button" id="resortear" class="secundario">Volver a sortear</button>
+        <button type="button" id="borrar" class="secundario">Borrar todo</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <div class="acciones">
+        <button value="no" class="secundario" autofocus>Cancelar</button>
+        <button value="si" id="dialogo-si"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-persona">
+    <li class="papelito">
+      <label class="campo-nombre"><span>Nombre</span><input data-campo="nombre" autocomplete="off" maxlength="60"></label>
+      <label><span>Mail</span><input data-campo="email" type="email" autocomplete="off" spellcheck="false"></label>
+      <label><span>WhatsApp</span><input data-campo="telefono" type="tel" autocomplete="off"></label>
+      <button type="button" class="quitar" title="Quitar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+      <p class="error"></p>
+    </li>
+  </template>
+
+  <template id="tpl-doblado">
+    <li class="papelito doblado">
+      <p class="para"></p>
+      <div class="canales"></div>
+      <p class="aviso"></p>
+    </li>
+  </template>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

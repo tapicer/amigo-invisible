@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Tu papelito del amigo invisible</title>
+  <link rel="icon" href="icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Gochi+Hand&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-ver">
+  <main>
+    <h1 class="oculto">Amigo invisible</h1>
+    <div id="papel" class="papel" hidden>
+      <div class="mitad abajo"><p id="nombre" class="nombre"></p></div>
+      <button type="button" id="solapa" class="solapa">
+        <span class="mitad frente"><span>Para</span><span id="para" class="nombre"></span></span>
+        <span class="mitad dorso" aria-hidden="true">Te tocó regalarle a</span>
+      </button>
+    </div>
+    <p id="anuncio" class="oculto" role="status"></p>
+    <p id="pie" class="pie">Este papelito necesita JavaScript para abrirse.</p>
+  </main>
+  <script type="module" src="js/ver.js"></script>
+</body>
+</html>
